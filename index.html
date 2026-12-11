@@ -1,100 +1,106 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>PES World Season 21 Standings</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&family=Barlow:wght@400;500&display=swap">
 <style>
-/* Layout concept: stadium scoreboard. Read-only ranked rows with goals or points as the big number. */
 :root {
-  --bg: #eef1ec;
-  --surface: #ffffff;
-  --fg: #14201a;
-  --muted: #5b6a61;
-  --line: #d3dad2;
-  --turf: #1f5a3c;
-  --turf-ink: #ffffff;
-  --signal: #b57d00;
-  --chip: #e2e8e0;
-  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
-  --font-body: "Barlow", system-ui, sans-serif;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0f1713; --surface: #172019; --fg: #e8eee9; --muted: #9db0a4; --line: #2a3a2f;
-    --turf: #3fa56e; --turf-ink: #07130c; --signal: #f0b429; --chip: #213027; color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #0f1713; --surface: #172019; --fg: #e8eee9; --muted: #9db0a4; --line: #2a3a2f;
-  --turf: #3fa56e; --turf-ink: #07130c; --signal: #f0b429; --chip: #213027; color-scheme: dark;
+  --bg: #0a0a0c; --card: #141417; --card2: #1c1c20; --line: #26262b; --fg: #f4f4f5; --muted: #8e8e98;
+  --red: #e5141b; --gold: #e8b23a; --ink: #0a0a0c;
+  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif; --font-body: "Barlow", system-ui, sans-serif; color-scheme: dark;
 }
 * { box-sizing: border-box; }
-body {
-  background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 16px; line-height: 1.5;
-  padding-left: max(16px, env(safe-area-inset-left, 0px));
-  padding-right: max(16px, env(safe-area-inset-right, 0px));
-  padding-block: 0 40px;
-}
-.wrap { max-width: 860px; margin: 0 auto; }
-header.top { padding-block: 14px 8px; }
-.eyebrow { font-family: var(--font-display); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--signal); font-size: 12px; }
-h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(30px, 8vw, 64px); line-height: .95; margin: 2px 0 4px; text-transform: uppercase; text-wrap: balance; }
-.summary { color: var(--muted); margin: 0; font-size: 14px; font-variant-numeric: tabular-nums; }
-.summary b { color: var(--fg); font-weight: 600; }
-body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
-.bar-top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); padding-block: 6px; border-bottom: 1px solid var(--line); display: flex; gap: 6px 8px; flex-wrap: wrap; align-items: center; }
-.tabs { display: flex; gap: 6px; flex-basis: 100%; }
-.tab { font: inherit; font-size: 14px; color: var(--fg); background: var(--chip); border: 0; border-radius: 999px; padding: 4px 14px; cursor: pointer; font-weight: 500; }
-.tab[aria-selected="true"] { background: var(--turf); color: var(--turf-ink); }
-input[type=search], select { font: inherit; font-size: 14px; color: var(--fg); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; min-width: 0; }
-input[type=search] { flex: 1 1 120px; }
-select { flex: 0 1 150px; }
-:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
-ol.board { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 4px; }
-.item { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 9px 12px; display: grid; grid-template-columns: 38px minmax(0, 1fr) auto; gap: 0 8px; align-items: center; }
-.rank { font-family: var(--font-display); font-weight: 700; font-size: 20px; color: var(--muted); text-align: center; line-height: 1; font-variant-numeric: tabular-nums; }
-.item.podium .rank { color: var(--signal); }
-.item.leader { border-color: var(--signal); }
-.name { font-family: var(--font-display); font-weight: 700; font-size: 20px; line-height: 1.1; text-transform: uppercase; overflow-wrap: anywhere; }
-.sub { color: var(--muted); font-size: 13px; line-height: 1.3; }
-.goals { text-align: right; font-family: var(--font-display); line-height: 1; }
-.goals b { display: block; font-size: 30px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
-.goals small { font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
-.tag { font-family: var(--font-body); font-size: 10px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; background: var(--signal); color: var(--bg); border-radius: 4px; padding: 0 6px; vertical-align: middle; margin-left: 6px; }
-.empty { color: var(--muted); padding: 24px 0; }
-.foot { margin-top: 24px; color: var(--muted); font-size: 13px; }
-@media (prefers-reduced-motion: no-preference) {  }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 16px; line-height: 1.3; overflow: hidden; }
+.app { position: fixed; inset: 0; display: flex; flex-direction: column; max-width: 720px; margin: 0 auto;
+  padding: env(safe-area-inset-top, 0px) max(16px, env(safe-area-inset-left, 0px)) 0 max(16px, env(safe-area-inset-left, 0px)); }
+.bar { flex: none; display: flex; align-items: center; gap: 12px; padding: 10px 0 8px; }
+.tabs { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.tab { font-family: var(--font-display); font-weight: 500; font-size: 16px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 7px 4px; cursor: pointer; }
+.tab[aria-selected="true"] { background: var(--red); border-color: var(--red); color: #fff; }
+.range { font-family: var(--font-display); font-weight: 500; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); text-align: right; line-height: 1.1; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.range b { display: block; color: var(--fg); font-size: 18px; font-weight: 600; letter-spacing: .02em; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.scroller { --rowh: 70px; flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scroll-snap-type: y mandatory; scrollbar-width: none; }
+.scroller::-webkit-scrollbar { display: none; }
+.head { scroll-snap-align: start; padding-top: 6px; }
+.explore { font-family: var(--font-display); font-weight: 400; font-size: 26px; line-height: 1; color: var(--fg); letter-spacing: .02em; }
+h1 { visibility: hidden; font-family: var(--font-display); font-weight: 700; font-size: 64px; line-height: .95; margin: 2px 0 0; text-transform: uppercase; white-space: nowrap; }
+h1.on { visibility: visible; }
+h1 .w { color: var(--fg); } h1 .r { color: var(--red); margin-left: .18em; }
+.lede { color: var(--muted); font-size: 14px; margin: 8px 0 0; }
+.find { display: flex; gap: 8px; margin-top: 12px; }
+.find .box { flex: 1 1 140px; min-width: 0; display: flex; align-items: center; gap: 10px; background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 0 16px; }
+.find svg { width: 17px; height: 17px; flex: none; color: var(--muted); }
+input[type=search] { flex: 1; min-width: 0; font: inherit; font-size: 15px; color: var(--fg); background: transparent; border: 0; padding: 12px 0; outline: none; }
+input[type=search]::placeholder { color: var(--muted); }
+select { flex: 0 1 140px; min-width: 0; font: inherit; font-size: 14px; color: var(--fg); background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 0 12px; }
+select option { color: #111; }
+.podium { display: grid; grid-template-columns: 1fr 1.14fr 1fr; gap: 10px; align-items: end; margin: 16px 0 14px; }
+.pod { aspect-ratio: 1 / 1; border-radius: 22px; padding: 8px 4px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; background: var(--card2); border: 1px solid var(--line); min-width: 0; overflow: hidden; }
+.pod .av { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: #2a2a30; color: #fff; font-family: var(--font-display); font-weight: 600; font-size: 15px; box-shadow: 0 0 0 2px var(--gold); margin-bottom: 3px; }
+.pod .no { font-family: var(--font-display); font-weight: 500; letter-spacing: .18em; font-size: 10px; text-transform: uppercase; opacity: .75; }
+.pod .num { font-family: var(--font-display); font-weight: 600; font-size: 29px; line-height: 1; margin: 1px 0 2px; font-variant-numeric: tabular-nums; }
+.pod .nm { font-family: var(--font-display); font-weight: 600; font-size: 13px; line-height: 1.05; text-transform: uppercase; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: .02em; }
+.pod.p1 { background: var(--red); border-color: var(--red); }
+.pod.p1 .av { width: 38px; height: 38px; background: #7d0b10; }
+.pod.p1 .num { font-size: 35px; }
+.pod.p2 { background: linear-gradient(180deg, #f3f3ef, #dcdcd6); color: var(--ink); border-color: #f3f3ef; }
+.pod.p2 .av { background: #c9c9c2; color: var(--ink); }
+ol.board { list-style: none; margin: 0; padding: 0; }
+.item { height: var(--rowh); padding: 3px 0; }
+.item:nth-child(10n+1) { scroll-snap-align: start; }
+.card { height: 100%; border-radius: 18px; background: var(--card); border: 1px solid var(--line); display: grid; grid-template-columns: 32px 40px minmax(0, 1fr) auto; gap: 0 10px; align-items: center; padding: 0 14px 0 8px; }
+.item.top .card { border-color: rgba(232,178,58,.65); background: linear-gradient(90deg, rgba(232,178,58,.10), var(--card) 65%); }
+.rank { font-family: var(--font-display); font-weight: 600; font-size: 23px; color: var(--muted); text-align: center; font-variant-numeric: tabular-nums; }
+.rank.w3 { font-size: 17px; }
+.av2 { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: #26262b; color: #cfcfd6; font-family: var(--font-display); font-weight: 600; font-size: 16px; }
+.item.top .av2 { box-shadow: 0 0 0 2px var(--gold); color: #fff; }
+.who { min-width: 0; }
+.name { font-family: var(--font-display); font-weight: 600; font-size: 21px; line-height: 1.05; text-transform: uppercase; letter-spacing: .02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sub { color: var(--muted); font-size: 12.5px; margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sub em { font-style: normal; color: #ff8e92; }
+.val { text-align: right; font-family: var(--font-display); line-height: 1; min-width: 52px; }
+.val b { display: block; font-size: 34px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.val small { font-size: 10px; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); font-weight: 500; display: block; margin-top: 3px; }
+.empty { color: var(--muted); padding: 24px 4px; }
+.foot { min-height: calc(var(--rowh) * 3); color: var(--muted); font-size: 12.5px; padding: 18px 4px 0; }
 </style>
 
-<div class="wrap">
-  <header class="top">
-    <div class="eyebrow">Standings as of 6 Dec 2026</div>
-    <h1>PES World Season 21</h1>
-    <p class="summary" id="summary"></p>
-  </header>
-
-  <div class="bar-top">
+<div class="app">
+  <div class="bar">
     <div class="tabs" role="tablist" aria-label="Leaderboard">
       <button class="tab" role="tab" type="button" data-view="goals" aria-selected="true">Top scorers</button>
       <button class="tab" role="tab" type="button" data-view="pts" aria-selected="false">Best player</button>
     </div>
-    <input type="search" id="q" placeholder="Search a player or team" aria-label="Search players">
-    <select id="team" aria-label="Filter by team"><option value="">All teams</option></select>
+    <div class="range" id="range"></div>
   </div>
-
-  <ol class="board" id="board"></ol>
-  <p class="foot" id="foot"></p>
+  <div class="scroller" id="scroller">
+    <div class="head">
+      <div class="explore">Explore</div>
+      <h1 id="title"></h1>
+      <p class="lede" id="lede"></p>
+      <div class="find">
+        <label class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg>
+          <input type="search" id="q" placeholder="Search players" aria-label="Search players"></label>
+        <select id="team" aria-label="Filter by team"><option value="">All teams</option></select>
+      </div>
+      <div class="podium" id="podium"></div>
+    </div>
+    <ol class="board" id="board"></ol>
+    <p class="foot" id="foot"></p>
+  </div>
 </div>
 
 <script>
-const DATA = [["ZLATAN","COPRONYX NEMESIS",0,0,0,0],["ABHISHEK","COPRONYX NEMESIS",12,3,0,2],["NADEEM","COPRONYX NEMESIS",2,0,1,2],["TORVIN","COPRONYX NEMESIS",14,3,1,0],["JASEEL","COPRONYX NEMESIS",14,5,0,0],["HUZEFA","COPRONYX NEMESIS",11,2,2,1],["BAPPI","COPRONYX NEMESIS",0,0,0,0],["NAVEED","COPRONYX NEMESIS",11,4,0,0],["MUZAMMIL","COPRONYX NEMESIS",14,2,1,1],["UZAIR","COPRONYX NEMESIS",5,2,2,1],["MGC HISHAN","MGC ESPORTS",16,2,3,0],["MGC FARAS","MGC ESPORTS",10,2,0,3],["MGC AKHIL","MGC ESPORTS",1,1,0,0],["MGC FAIXO","MGC ESPORTS",11,2,2,2],["MGC BILLU","MGC ESPORTS",2,0,1,2],["MGC ABINSYAM","MGC ESPORTS",7,0,2,2],["MGC PABLO","MGC ESPORTS",7,1,0,2],["MGC ADWAITH","MGC ESPORTS",14,3,1,1],["MGC RASLEEF","MGC ESPORTS",3,0,0,3],["MGC YAYYAPPI","MGC ESPORTS",2,0,0,4],["NXG ASHKAR","NXG MIRACLES",0,0,2,2],["NXG STERO","NXG MIRACLES",16,4,1,1],["NXG PREDATOR","NXG MIRACLES",12,3,0,3],["NXG BLACK","NXG MIRACLES",0,0,0,0],["NXG_LORDONYX","NXG MIRACLES",6,2,1,1],["NXG DAEMON","NXG MIRACLES",19,5,1,0],["NXG WRONGER","NXG MIRACLES",5,1,1,1],["NXG HERO","NXG MIRACLES",2,0,1,2],["NXG ASHBIN","NXG MIRACLES",10,2,0,4],["NXG SREE","NXG MIRACLES",8,0,1,3],["DICTATOR","INVINCIBLE RANGERS CREW",2,1,0,3],["RIDIP","INVINCIBLE RANGERS CREW",0,0,0,3],["SHAHNAWAZ","INVINCIBLE RANGERS CREW",2,1,0,3],["DEADMAN","INVINCIBLE RANGERS CREW",1,1,0,2],["SINAN","INVINCIBLE RANGERS CREW",5,3,0,3],["SANTO","INVINCIBLE RANGERS CREW",10,2,2,2],["SAURAV","INVINCIBLE RANGERS CREW",3,1,0,2],["SANI","INVINCIBLE RANGERS CREW",15,2,3,1],["SAYAN","INVINCIBLE RANGERS CREW",2,0,3,1],["SAYANTAN","INVINCIBLE RANGERS CREW",2,0,0,2],["AFSAR","SUPREME-X",0,0,0,0],["SHABIN","SUPREME-X",3,0,1,1],["LOKI","SUPREME-X",9,3,0,1],["HISHAM","SUPREME-X",22,5,0,0],["SHIYAS","SUPREME-X",10,3,1,1],["VS7","SUPREME-X",7,3,0,1],["JIYAD","SUPREME-X",3,0,1,2],["FADIL","SUPREME-X",7,2,1,1],["ARKA","SUPREME-X",13,3,3,0],["SACHU","SUPREME-X",12,5,1,0],["CARTI","KFC NOOBIES",5,1,0,0],["TYLER","KFC NOOBIES",5,1,1,3],["PIRES","KFC NOOBIES",6,2,0,0],["AADI","KFC NOOBIES",4,1,1,1],["AMRITHESH","KFC NOOBIES",3,1,0,4],["KINGSLAYER","KFC NOOBIES",7,2,1,1],["BASAM","KFC NOOBIES",4,2,0,1],["KLAUS","KFC NOOBIES",3,1,0,2],["MILAN","KFC NOOBIES",2,0,2,1],["ABHINAND","KFC NOOBIES",4,1,0,1],["RASHID","PES LIGA",0,0,0,1],["MR OGGY","PES LIGA",1,0,0,2],["HIJAZ","PES LIGA",2,0,0,2],["RITHUL","PES LIGA",4,1,0,1],["AKSHAY","PES LIGA",3,1,0,0],["FAYIS","PES LIGA",6,0,1,1],["JITHIN","PES LIGA",2,0,1,1],["VAISHAK","PES LIGA",3,0,0,1],["RAZAL","PES LIGA",0,0,0,0],["SHEFEEK","PES LIGA",0,0,0,1],["TOBY","TM MAVERICKS",6,1,2,2],["AMAN","TM MAVERICKS",7,3,0,2],["AJAY","TM MAVERICKS",3,1,0,3],["NIHAM","TM MAVERICKS",4,1,0,3],["ASH","TM MAVERICKS",1,0,0,3],["ASWIN","TM MAVERICKS",4,0,1,1],["SID","TM MAVERICKS",1,0,0,2],["ATHUL","TM MAVERICKS",2,0,0,2],["ARUN","TM MAVERICKS",6,1,1,2],["NASNAS","TM MAVERICKS",3,0,1,1],["NUHMAN","PFCLIONS",11,2,2,2],["MR MONIES","PFCLIONS",8,2,2,1],["COLD PALMER","PFCLIONS",5,1,2,1],["MANU","PFCLIONS",2,0,0,3],["NEDVED","PFCLIONS",11,2,3,0],["SALAH","PFCLIONS",5,1,1,3],["BAD BOY","PFCLIONS",10,1,0,5],["DEVAN","PFCLIONS",2,0,0,4],["HYDER ALI","PFCLIONS",1,0,0,1],["KING KA","PFCLIONS",1,0,0,2],["PSM GALRO DX","PATRO SUPREMACY",0,0,1,1],["PSM AJJULL","PATRO SUPREMACY",8,4,0,2],["PSM VISHNU JR","PATRO SUPREMACY",6,3,0,0],["PSM MCBBOY","PATRO SUPREMACY",8,1,1,2],["PSM DEVAN","PATRO SUPREMACY",11,3,2,1],["PSM LEO","PATRO SUPREMACY",12,3,1,2],["PSM CARLO","PATRO SUPREMACY",9,3,2,1],["PSM MASK","PATRO SUPREMACY",2,0,0,2],["PSM GOAT","PATRO SUPREMACY",3,1,1,1],["PSM VYC","PATRO SUPREMACY",0,0,0,0],["RYUKEN","ZERO MERCY",7,1,5,0],["MAAZI","ZERO MERCY",2,0,0,1],["SANDY","ZERO MERCY",31,6,0,0],["BLAZE","ZERO MERCY",16,4,0,0],["ADHITHYAN","ZERO MERCY",1,1,1,1],["ANSU","ZERO MERCY",17,5,0,1],["SCOFIELD","ZERO MERCY",8,1,1,2],["LATEXO","ZERO MERCY",10,3,0,1],["DEV","ZERO MERCY",11,2,1,2],["SON","ZERO MERCY",3,1,0,0],["FARIZ","ETERNALS FC",4,0,0,4],["SHADOW WALKER","ETERNALS FC",0,0,1,2],["ALAN","ETERNALS FC",13,2,2,2],["YILDIZZ","ETERNALS FC",14,4,1,1],["NGX - PAREDES","ETERNALS FC",0,0,0,0],["ARN","ETERNALS FC",2,1,1,2],["KROOS","ETERNALS FC",5,1,2,0],["YASEEN","ETERNALS FC",7,1,3,0],["THEJAS","ETERNALS FC",18,5,0,1],["BUNTY","ETERNALS FC",11,3,0,3],["ANVAR","DEMOLISHERS",12,2,0,3],["GUTS","DEMOLISHERS",13,4,0,1],["REXZO","DEMOLISHERS",6,1,0,4],["DAVEEN","DEMOLISHERS",2,1,0,1],["HAADI","DEMOLISHERS",1,0,0,1],["SUBAGLE","DEMOLISHERS",1,0,0,1],["ALFIN","DEMOLISHERS",15,3,1,1],["REHAN","DEMOLISHERS",5,1,1,1],["UMR","DEMOLISHERS",8,3,1,1],["FEAST","DEMOLISHERS",6,1,0,1],["BOKUTO ESP","ESP OLD GODS",7,2,2,1],["BEASTONE ESP","ESP OLD GODS",7,2,2,1],["ABD ESP","ESP OLD GODS",8,3,0,1],["ALTHAF ESP","ESP OLD GODS",0,0,0,0],["SHADHUS ESP","ESP OLD GODS",5,4,0,1],["ASWIN ESP","ESP OLD GODS",6,1,0,2],["KINGSMORT ESP","ESP OLD GODS",6,0,2,1],["MAXPHILL ESP","ESP OLD GODS",11,1,2,2],["NIBIN ESP","ESP OLD GODS",17,3,3,0],["PRANAV ESP","ESP OLD GODS",16,3,1,2],["POKEMON","DOOMSDAY",15,4,2,0],["FGN","DOOMSDAY",18,4,0,0],["STEPHIN","DOOMSDAY",6,0,2,3],["RK","DOOMSDAY",9,3,2,1],["EMMANUEL","DOOMSDAY",22,5,0,0],["JOKER","DOOMSDAY",13,4,1,1],["NJL","DOOMSDAY",7,0,0,3],["VAISRUTH","DOOMSDAY",8,3,0,1],["KOYA","DOOMSDAY",1,1,0,0],["SHAMIL","DOOMSDAY",1,0,0,2],["DEVARSHCK","LEGENDS SYNDICATE ESPORTS",2,0,0,1],["DEEPESH","LEGENDS SYNDICATE ESPORTS",4,1,0,1],["NANDU","LEGENDS SYNDICATE ESPORTS",13,3,1,1],["MATHEW","LEGENDS SYNDICATE ESPORTS",12,3,1,1],["ROHIT","LEGENDS SYNDICATE ESPORTS",8,1,1,2],["VISHAL","LEGENDS SYNDICATE ESPORTS",6,2,0,1],["MOBIN","LEGENDS SYNDICATE ESPORTS",5,1,1,0],["ASWIN","LEGENDS SYNDICATE ESPORTS",12,3,0,1],["HAKEEM","LEGENDS SYNDICATE ESPORTS",5,1,2,1],["SIDHARTH","LEGENDS SYNDICATE ESPORTS",11,3,0,2],["ESP FINISHER","ESP WRAITH",0,0,0,0],["ESP BENI","ESP WRAITH",8,1,1,4],["ESP JACKPOT","ESP WRAITH",4,1,2,1],["ESP MSD","ESP WRAITH",2,0,1,1],["ESP ZENIN","ESP WRAITH",9,1,1,1],["ESP REVIN","ESP WRAITH",8,2,2,1],["ESP SHADOW","ESP WRAITH",9,1,2,2],["ESP CHARLIE","ESP WRAITH",16,4,0,2],["ESP RAMZAN","ESP WRAITH",13,2,1,3],["ESP AKAHAY","ESP WRAITH",5,2,0,1],["DAKSHIN","INFERNO TIGERS",12,3,1,1],["ADHIL","INFERNO TIGERS",3,1,1,2],["ADHI","INFERNO TIGERS",4,0,0,3],["AKHIL","INFERNO TIGERS",11,2,2,2],["JIBIN","INFERNO TIGERS",4,1,0,5],["ROSHAN","INFERNO TIGERS",3,1,0,1],["JAIDEN","INFERNO TIGERS",6,1,0,3],["IYAN","INFERNO TIGERS",6,0,2,2],["DHYAN","INFERNO TIGERS",5,0,1,3],["ALADDIN","INFERNO TIGERS",11,2,0,2],["NAHAL","RSE ULTRAS",7,2,0,1],["RICHU","RSE ULTRAS",2,0,0,2],["SABARI","RSE ULTRAS",8,3,0,1],["ABEL","RSE ULTRAS",13,3,1,0],["IJAS","RSE ULTRAS",14,2,0,2],["SOORAJ","RSE ULTRAS",11,3,2,0],["ELYX","RSE ULTRAS",20,4,1,0],["AJI","RSE ULTRAS",5,0,1,2],["ASHIQ","RSE ULTRAS",3,3,0,3],["KALIDAS","RSE ULTRAS",12,2,1,3],["ADIL","PKC ESPORTS",9,3,1,2],["HARRIS","PKC ESPORTS",4,1,0,2],["ALHYRAN","PKC ESPORTS",7,0,1,4],["LUTHFIN","PKC ESPORTS",1,0,0,3],["MINHAJ","PKC ESPORTS",6,2,2,2],["DANIEL","PKC ESPORTS",3,0,0,3],["RAHUL JALEEL","PKC ESPORTS",4,0,3,2],["SOUMIK","PKC ESPORTS",3,0,0,2],["YAZIR","PKC ESPORTS",0,0,0,1],["ANOOD","PKC ESPORTS",1,0,0,2],["AFSAL","BLACK CAVE JUNIORS",10,5,0,0],["HADIE","BLACK CAVE JUNIORS",9,1,0,4],["YASIR","BLACK CAVE JUNIORS",10,4,0,2],["RAZAL","BLACK CAVE JUNIORS",1,0,0,1],["KUNJU","BLACK CAVE JUNIORS",0,0,0,1],["AMAN","BLACK CAVE JUNIORS",18,4,1,1],["SAHAL","BLACK CAVE JUNIORS",11,2,2,1],["SACHIN","BLACK CAVE JUNIORS",7,2,1,0],["ARJUN","BLACK CAVE JUNIORS",15,3,0,3],["ATHUL","BLACK CAVE JUNIORS",10,2,0,2],["MURSHID","DF CRUISERS",4,1,0,1],["FAYAS","DF CRUISERS",2,0,1,2],["REHOOF","DF CRUISERS",3,0,2,0],["FARHAN","DF CRUISERS",5,2,0,2],["RAHMAN","DF CRUISERS",2,1,1,2],["SHALU","DF CRUISERS",6,1,2,2],["YAACHU","DF CRUISERS",2,0,1,2],["DAANY","DF CRUISERS",8,1,0,3],["DF-LUFFY","DF CRUISERS",0,0,0,1],["AADHIL PWK","DF CRUISERS",8,3,0,2],["SAMIL","UNREAL",4,0,3,1],["FARSEEN","UNREAL",2,0,0,5],["ASHIQ","UNREAL",5,0,3,3],["SAFIL","UNREAL",11,4,2,0],["SARAFAS","UNREAL",4,1,0,2],["NIZAM","UNREAL",1,1,0,3],["NAHIYAN","UNREAL",2,0,0,5],["SUFUYAN","UNREAL",2,1,2,0],["ADHIKRISHNA","UNREAL",0,0,0,0],["SHIBIL","UNREAL",7,1,2,2],["IAM WIZARD","DEFENDING FIGHTERS",7,2,0,1],["ZAAHH","DEFENDING FIGHTERS",7,2,1,0],["ROOKIE","DEFENDING FIGHTERS",1,0,1,0],["NISHAD","DEFENDING FIGHTERS",5,1,0,2],["APRU","DEFENDING FIGHTERS",22,4,1,0],["CARON","DEFENDING FIGHTERS",18,4,0,1],["SANJAY","DEFENDING FIGHTERS",21,4,1,0],["GODRIC","DEFENDING FIGHTERS",27,5,0,0],["AKASH","DEFENDING FIGHTERS",7,4,0,1],["DF -BOSSLADY","DEFENDING FIGHTERS",0,0,0,0],["RISHAD","UNITED FC",6,1,0,3],["MAZIN","UNITED FC",5,0,4,2],["NIHAL","UNITED FC",15,1,1,3],["SAVAD","UNITED FC",4,1,0,5],["SABITH","UNITED FC",7,0,1,5],["ANAS","UNITED FC",5,1,2,2],["RISHAN","UNITED FC",11,3,1,1],["DEVAN","UNITED FC",6,1,0,2],["RIFAN","UNITED FC",0,0,1,0],["SREEHARI","UNITED FC",1,0,0,1],["AATISH","SPARTANS",8,2,0,0],["AADITH","SPARTANS",1,0,0,3],["MISHAL","SPARTANS",3,2,0,1],["SHAHUL","SPARTANS",13,4,1,1],["ARJUN","SPARTANS",15,3,1,2],["SINAN","SPARTANS",4,1,3,1],["ZENX","SPARTANS",12,4,1,1],["NIKA","SPARTANS",5,2,0,2],["YTBHOIRBLUES","SPARTANS",10,2,1,2],["NAVEEN","SPARTANS",1,1,1,0],["ZAYYAN","PROTATHLITES",6,3,0,3],["BRUNO","PROTATHLITES",3,0,2,0],["ANANDHU","PROTATHLITES",9,2,0,3],["ABHISHEK","PROTATHLITES",3,2,1,3],["THASI","PROTATHLITES",12,4,1,1],["GODWIN","PROTATHLITES",4,2,0,0],["JAFIN","PROTATHLITES",9,4,0,0],["KBD","PROTATHLITES",6,1,0,1],["JOEL","PROTATHLITES",9,4,0,2],["ADITH","PROTATHLITES",7,1,1,1],["CMD || KENIFER","CMD AZURAZ",23,6,0,0],["CMD || ASHWATHAMA","CMD AZURAZ",10,2,0,2],["CMD || SHIBIN","CMD AZURAZ",2,0,0,2],["CMD || SOUPTIK","CMD AZURAZ",3,1,1,1],["CMD || ANSHAD","CMD AZURAZ",5,0,1,2],["CMD || RINO","CMD AZURAZ",6,0,0,4],["CMD || ARUN","CMD AZURAZ",12,3,0,0],["CMD || ANIK","CMD AZURAZ",4,1,1,0],["CMD || SAMMY","CMD AZURAZ",15,2,2,2],["CMD || RAJA","CMD AZURAZ",8,2,3,1],["SREEHARI","ELITE SHOWBROS",9,2,1,2],["SHOWBOAT","ELITE SHOWBROS",6,2,0,1],["AMAL","ELITE SHOWBROS",6,2,1,1],["FORLAN","ELITE SHOWBROS",8,2,0,2],["VISHNU","ELITE SHOWBROS",6,2,0,0],["VARKEY","ELITE SHOWBROS",3,0,0,2],["ALAMBRO","ELITE SHOWBROS",9,2,0,3],["DRAGON","ELITE SHOWBROS",1,1,0,1],["BEVIN","ELITE SHOWBROS",0,0,0,1],["ABHISHEK","ELITE SHOWBROS",12,4,0,1],["ATHUL VOK","PWK X ROGUE",5,2,1,1],["ASTA","PWK X ROGUE",3,1,0,4],["JUMAN","PWK X ROGUE",6,1,0,3],["ALEN","PWK X ROGUE",12,4,0,2],["BEECEE","PWK X ROGUE",10,2,0,1],["PRANAV","PWK X ROGUE",10,3,0,2],["MAHFIN","PWK X ROGUE",3,0,2,1],["SHIJIN","PWK X ROGUE",2,0,0,2],["SHIHAS","PWK X ROGUE",8,2,2,1],["ANFAZ","PWK X ROGUE",7,2,1,2],["KAIF","BENFI FC",5,0,0,4],["ASWATH","BENFI FC",0,0,0,3],["RIYAZ","BENFI FC",3,1,0,2],["JAB","BENFI FC",3,0,0,3],["YAHYA","BENFI FC",3,0,1,2],["IRFAN","BENFI FC",3,0,0,2],["RONALDO","BENFI FC",0,0,0,0],["SAHEED","BENFI FC",10,2,0,2],["RAHMAN","BENFI FC",1,0,1,2],["SALMAN","BENFI FC",4,0,0,3],["ASWIN","PWK ASCENDED",4,1,0,3],["IBRU","PWK ASCENDED",9,1,1,1],["KENZ","PWK ASCENDED",3,1,0,0],["VYSHNAV","PWK ASCENDED",10,1,2,2],["SINAN","PWK ASCENDED",0,0,0,0],["PRANAV","PWK ASCENDED",10,3,2,1],["SRIJITH","PWK ASCENDED",8,3,1,1],["JUDE","PWK ASCENDED",10,3,0,3],["NIZAL","PWK ASCENDED",0,0,0,1],["KAUSHIK","PWK ASCENDED",9,3,1,1],["ADARSH","PWK ASCENDED",10,3,0,0],["SARIQUE","PWK ASCENDED",5,1,0,2],["ATHUL","PKC ESPORTS",2,0,1,2],["BASITH","PKC ESPORTS",1,0,2,1],["PSM SHANKS","PATRO SUPREMACY",1,0,0,1],["PSM NAPZZI","PATRO SUPREMACY",6,2,0,1],["ESP SONY","ESP WRAITH",1,0,1,0],["SABIN","ELITE SHOWBROS",3,0,0,2],["HASSAN","KFC NOOBIES",6,1,1,0],["NIMAL","KFC NOOBIES",1,0,2,0],["ESP HAROON","ESP WRAITH",0,0,0,1],["AKHIL","SUPREME-X",10,3,0,0],["VAKKACHAN","MGC ESPORTS",3,1,1,1],["AMAL TSK","DF CRUISERS",4,1,0,1],["PLATO","ZERO MERCY",3,2,0,0],["RAYEES","TM MAVERICKS",2,0,0,2],["HASHIM","CMD AZURAZ",4,1,1,1]];
+const DATA = [["ZLATAN","COPRONYX NEMESIS",0,0,0,0],["ABHISHEK","COPRONYX NEMESIS",16,5,0,2],["NADEEM","COPRONYX NEMESIS",2,0,1,2],["TORVIN","COPRONYX NEMESIS",17,4,1,1],["JASEEL","COPRONYX NEMESIS",15,5,1,0],["HUZEFA","COPRONYX NEMESIS",20,3,3,1],["BAPPI","COPRONYX NEMESIS",3,1,1,0],["NAVEED","COPRONYX NEMESIS",11,4,0,1],["MUZAMMIL","COPRONYX NEMESIS",19,3,1,2],["UZAIR","COPRONYX NEMESIS",11,4,2,1],["MGC HISHAN","MGC ESPORTS",16,2,3,0],["MGC FARAS","MGC ESPORTS",10,2,0,3],["MGC AKHIL","MGC ESPORTS",1,1,0,0],["MGC FAIXO","MGC ESPORTS",11,2,2,2],["MGC BILLU","MGC ESPORTS",2,0,1,2],["MGC ABINSYAM","MGC ESPORTS",7,0,2,2],["MGC PABLO","MGC ESPORTS",7,1,0,2],["MGC ADWAITH","MGC ESPORTS",14,3,1,1],["MGC RASLEEF","MGC ESPORTS",3,0,0,3],["MGC YAYYAPPI","MGC ESPORTS",2,0,0,4],["NXG ASHKAR","NXG MIRACLES",0,0,2,2],["NXG STERO","NXG MIRACLES",16,4,1,1],["NXG PREDATOR","NXG MIRACLES",12,3,0,3],["NXG BLACK","NXG MIRACLES",0,0,0,0],["NXG_LORDONYX","NXG MIRACLES",5,2,1,0],["NXG DAEMON","NXG MIRACLES",19,5,1,0],["NXG WRONGER","NXG MIRACLES",5,1,1,1],["NXG HERO","NXG MIRACLES",2,0,1,2],["NXG ASHBIN","NXG MIRACLES",10,2,0,4],["NXG SREE","NXG MIRACLES",8,0,1,3],["DICTATOR","INVINCIBLE RANGERS CREW",2,1,0,3],["RIDIP","INVINCIBLE RANGERS CREW",0,0,0,3],["SHAHNAWAZ","INVINCIBLE RANGERS CREW",2,1,0,3],["DEADMAN","INVINCIBLE RANGERS CREW",1,1,0,2],["SINAN","INVINCIBLE RANGERS CREW",5,3,0,3],["SANTO","INVINCIBLE RANGERS CREW",10,2,2,2],["SAURAV","INVINCIBLE RANGERS CREW",3,1,0,2],["SANI","INVINCIBLE RANGERS CREW",15,2,3,1],["SAYAN","INVINCIBLE RANGERS CREW",2,0,3,1],["SAYANTAN","INVINCIBLE RANGERS CREW",2,0,0,2],["AFSAR","SUPREME-X",0,0,0,0],["SHABIN","SUPREME-X",3,0,1,1],["LOKI","SUPREME-X",13,4,0,1],["HISHAM","SUPREME-X",22,5,1,0],["SHIYAS","SUPREME-X",15,4,1,1],["VS7","SUPREME-X",11,4,0,1],["JIYAD","SUPREME-X",4,1,1,2],["FADIL","SUPREME-X",15,4,1,1],["ARKA","SUPREME-X",13,3,3,0],["SACHU","SUPREME-X",15,6,1,0],["CARTI","KFC NOOBIES",5,1,0,0],["TYLER","KFC NOOBIES",5,1,1,3],["PIRES","KFC NOOBIES",6,2,0,0],["AADI","KFC NOOBIES",4,1,1,1],["AMRITHESH","KFC NOOBIES",3,1,0,4],["KINGSLAYER","KFC NOOBIES",7,2,1,1],["BASAM","KFC NOOBIES",4,2,0,1],["KLAUS","KFC NOOBIES",3,1,0,2],["MILAN","KFC NOOBIES",2,0,2,1],["ABHINAND","KFC NOOBIES",4,1,0,1],["RASHID","PES LIGA",0,0,0,1],["MR OGGY","PES LIGA",1,0,0,2],["HIJAZ","PES LIGA",2,0,0,2],["RITHUL","PES LIGA",4,1,0,1],["AKSHAY","PES LIGA",3,1,0,0],["FAYIS","PES LIGA",6,0,1,1],["JITHIN","PES LIGA",2,0,1,1],["VAISHAK","PES LIGA",3,0,0,1],["RAZAL","PES LIGA",0,0,0,0],["SHEFEEK","PES LIGA",0,0,0,1],["TOBY","TM MAVERICKS",6,1,2,2],["AMAN","TM MAVERICKS",7,3,0,2],["AJAY","TM MAVERICKS",3,1,0,3],["NIHAM","TM MAVERICKS",4,1,0,3],["ASH","TM MAVERICKS",1,0,0,3],["ASWIN","TM MAVERICKS",4,0,1,1],["SID","TM MAVERICKS",1,0,0,2],["ATHUL","TM MAVERICKS",2,0,0,2],["ARUN","TM MAVERICKS",6,1,1,2],["NASNAS","TM MAVERICKS",3,0,1,1],["NUHMAN","PFCLIONS",11,2,2,2],["MR MONIES","PFCLIONS",8,2,2,1],["COLD PALMER","PFCLIONS",5,1,2,1],["MANU","PFCLIONS",2,0,0,3],["NEDVED","PFCLIONS",11,2,3,0],["SALAH","PFCLIONS",5,1,1,3],["BAD BOY","PFCLIONS",10,1,0,5],["DEVAN","PFCLIONS",2,0,0,4],["HYDER ALI","PFCLIONS",1,0,0,1],["KING KA","PFCLIONS",1,0,0,2],["PSM GALRO DX","PATRO SUPREMACY",0,0,1,1],["PSM AJJULL","PATRO SUPREMACY",8,4,0,2],["PSM VISHNU JR","PATRO SUPREMACY",8,3,0,1],["PSM MCBBOY","PATRO SUPREMACY",8,1,1,2],["PSM DEVAN","PATRO SUPREMACY",11,3,2,1],["PSM LEO","PATRO SUPREMACY",13,3,1,3],["PSM CARLO","PATRO SUPREMACY",9,3,3,1],["PSM MASK","PATRO SUPREMACY",2,0,0,2],["PSM GOAT","PATRO SUPREMACY",5,1,1,3],["PSM VYC","PATRO SUPREMACY",0,0,0,0],["RYUKEN","ZERO MERCY",8,1,5,1],["MAAZI","ZERO MERCY",2,0,0,1],["SANDY","ZERO MERCY",40,8,0,0],["BLAZE","ZERO MERCY",21,5,1,0],["ADHITHYAN","ZERO MERCY",6,2,1,2],["ANSU","ZERO MERCY",19,5,2,1],["SCOFIELD","ZERO MERCY",10,2,2,2],["LATEXO","ZERO MERCY",10,3,0,1],["DEV","ZERO MERCY",13,2,1,4],["SON","ZERO MERCY",3,1,0,0],["FARIZ","ETERNALS FC",11,0,1,5],["SHADOW WALKER","ETERNALS FC",2,0,1,3],["ALAN","ETERNALS FC",14,3,2,3],["YILDIZZ","ETERNALS FC",16,4,1,3],["NGX - PAREDES","ETERNALS FC",5,1,0,1],["ARN","ETERNALS FC",2,1,1,2],["KROOS","ETERNALS FC",5,1,3,0],["YASEEN","ETERNALS FC",7,1,3,0],["THEJAS","ETERNALS FC",21,5,2,1],["BUNTY","ETERNALS FC",14,4,0,4],["ANVAR","DEMOLISHERS",15,2,0,5],["GUTS","DEMOLISHERS",14,4,1,2],["REXZO","DEMOLISHERS",8,2,0,4],["DAVEEN","DEMOLISHERS",5,1,2,1],["HAADI","DEMOLISHERS",1,0,0,1],["SUBAGLE","DEMOLISHERS",1,0,0,1],["ALFIN","DEMOLISHERS",20,4,2,1],["REHAN","DEMOLISHERS",8,2,2,1],["UMR","DEMOLISHERS",12,4,1,1],["FEAST","DEMOLISHERS",10,1,0,3],["BOKUTO ESP","ESP OLD GODS",11,3,3,1],["BEASTONE ESP","ESP OLD GODS",8,2,2,2],["ABD ESP","ESP OLD GODS",8,3,0,1],["ALTHAF ESP","ESP OLD GODS",0,0,0,0],["SHADHUS ESP","ESP OLD GODS",6,4,0,2],["ASWIN ESP","ESP OLD GODS",6,1,0,3],["KINGSMORT ESP","ESP OLD GODS",6,0,2,1],["MAXPHILL ESP","ESP OLD GODS",12,1,3,3],["NIBIN ESP","ESP OLD GODS",17,3,4,1],["PRANAV ESP","ESP OLD GODS",18,4,1,3],["POKEMON","DOOMSDAY",18,4,3,1],["FGN","DOOMSDAY",26,6,0,0],["STEPHIN","DOOMSDAY",10,1,2,3],["RK","DOOMSDAY",14,4,2,1],["EMMANUEL","DOOMSDAY",24,6,0,0],["JOKER","DOOMSDAY",13,4,2,1],["NJL","DOOMSDAY",7,0,0,4],["VAISRUTH","DOOMSDAY",13,4,1,1],["KOYA","DOOMSDAY",1,1,0,0],["SHAMIL","DOOMSDAY",1,0,0,2],["DEVARSHCK","LEGENDS SYNDICATE ESPORTS",5,0,0,2],["DEEPESH","LEGENDS SYNDICATE ESPORTS",5,1,0,3],["NANDU","LEGENDS SYNDICATE ESPORTS",19,4,2,1],["MATHEW","LEGENDS SYNDICATE ESPORTS",18,4,1,2],["ROHIT","LEGENDS SYNDICATE ESPORTS",8,1,1,3],["VISHAL","LEGENDS SYNDICATE ESPORTS",8,2,1,2],["MOBIN","LEGENDS SYNDICATE ESPORTS",5,1,1,0],["ASWIN","LEGENDS SYNDICATE ESPORTS",12,3,0,2],["HAKEEM","LEGENDS SYNDICATE ESPORTS",7,2,2,1],["SIDHARTH","LEGENDS SYNDICATE ESPORTS",12,3,1,3],["ESP FINISHER","ESP WRAITH",0,0,0,0],["ESP BENI","ESP WRAITH",8,1,1,4],["ESP JACKPOT","ESP WRAITH",4,1,2,1],["ESP MSD","ESP WRAITH",2,0,1,1],["ESP ZENIN","ESP WRAITH",9,1,1,1],["ESP REVIN","ESP WRAITH",8,2,2,1],["ESP SHADOW","ESP WRAITH",9,1,2,2],["ESP CHARLIE","ESP WRAITH",16,4,0,2],["ESP RAMZAN","ESP WRAITH",13,2,1,3],["ESP AKAHAY","ESP WRAITH",5,2,0,1],["DAKSHIN","INFERNO TIGERS",12,3,1,1],["ADHIL","INFERNO TIGERS",3,1,1,2],["ADHI","INFERNO TIGERS",4,0,0,3],["AKHIL","INFERNO TIGERS",11,2,2,2],["JIBIN","INFERNO TIGERS",4,1,0,5],["ROSHAN","INFERNO TIGERS",3,1,0,1],["JAIDEN","INFERNO TIGERS",6,1,0,3],["IYAN","INFERNO TIGERS",6,0,2,2],["DHYAN","INFERNO TIGERS",5,0,1,3],["ALADDIN","INFERNO TIGERS",11,2,0,2],["NAHAL","RSE ULTRAS",7,2,0,1],["RICHU","RSE ULTRAS",2,0,0,2],["SABARI","RSE ULTRAS",11,4,1,1],["ABEL","RSE ULTRAS",13,3,1,0],["IJAS","RSE ULTRAS",18,3,0,3],["SOORAJ","RSE ULTRAS",15,4,2,1],["ELYX","RSE ULTRAS",25,5,2,0],["AJI","RSE ULTRAS",17,2,1,2],["ASHIQ","RSE ULTRAS",3,3,1,4],["KALIDAS","RSE ULTRAS",16,3,2,3],["ADIL","PKC ESPORTS",9,3,1,2],["HARRIS","PKC ESPORTS",4,1,0,2],["ALHYRAN","PKC ESPORTS",7,0,1,4],["LUTHFIN","PKC ESPORTS",1,0,0,3],["MINHAJ","PKC ESPORTS",6,2,2,2],["DANIEL","PKC ESPORTS",3,0,0,3],["RAHUL JALEEL","PKC ESPORTS",4,0,3,2],["SOUMIK","PKC ESPORTS",3,0,0,2],["YAZIR","PKC ESPORTS",0,0,0,1],["ANOOD","PKC ESPORTS",1,0,0,2],["AFSAL","BLACK CAVE JUNIORS",14,6,0,1],["HADIE","BLACK CAVE JUNIORS",9,1,0,4],["YASIR","BLACK CAVE JUNIORS",15,4,2,2],["RAZAL","BLACK CAVE JUNIORS",1,0,0,1],["KUNJU","BLACK CAVE JUNIORS",0,0,0,1],["AMAN","BLACK CAVE JUNIORS",21,4,1,3],["SAHAL","BLACK CAVE JUNIORS",15,4,2,1],["SACHIN","BLACK CAVE JUNIORS",11,2,3,0],["ARJUN","BLACK CAVE JUNIORS",19,4,0,4],["ATHUL","BLACK CAVE JUNIORS",11,2,0,4],["MURSHID","DF CRUISERS",4,1,0,1],["FAYAS","DF CRUISERS",2,0,1,2],["REHOOF","DF CRUISERS",3,0,2,0],["FARHAN","DF CRUISERS",5,2,0,2],["RAHMAN","DF CRUISERS",2,1,1,2],["SHALU","DF CRUISERS",6,1,2,2],["YAACHU","DF CRUISERS",2,0,1,2],["DAANY","DF CRUISERS",8,1,0,3],["DF-LUFFY","DF CRUISERS",0,0,0,1],["AADHIL PWK","DF CRUISERS",8,3,0,2],["SAMIL","UNREAL",4,0,3,1],["FARSEEN","UNREAL",2,0,0,5],["ASHIQ","UNREAL",5,0,3,3],["SAFIL","UNREAL",11,4,2,0],["SARAFAS","UNREAL",4,1,0,2],["NIZAM","UNREAL",1,1,0,3],["NAHIYAN","UNREAL",2,0,0,5],["SUFUYAN","UNREAL",2,1,2,0],["ADHIKRISHNA","UNREAL",0,0,0,0],["SHIBIL","UNREAL",7,1,2,2],["IAM WIZARD","DEFENDING FIGHTERS",11,2,0,3],["ZAAHH","DEFENDING FIGHTERS",11,3,1,1],["ROOKIE","DEFENDING FIGHTERS",2,0,2,0],["NISHAD","DEFENDING FIGHTERS",5,1,0,2],["APRU","DEFENDING FIGHTERS",32,6,1,0],["CARON","DEFENDING FIGHTERS",21,5,1,1],["SANJAY","DEFENDING FIGHTERS",25,4,3,0],["GODRIC","DEFENDING FIGHTERS",29,5,1,0],["AKASH","DEFENDING FIGHTERS",13,5,1,1],["DF -BOSSLADY","DEFENDING FIGHTERS",0,0,0,0],["RISHAD","UNITED FC",6,1,0,3],["MAZIN","UNITED FC",5,0,4,2],["NIHAL","UNITED FC",15,1,1,3],["SAVAD","UNITED FC",4,1,0,5],["SABITH","UNITED FC",7,0,1,5],["ANAS","UNITED FC",5,1,2,2],["RISHAN","UNITED FC",11,3,1,1],["DEVAN","UNITED FC",6,1,0,2],["RIFAN","UNITED FC",0,0,1,0],["SREEHARI","UNITED FC",1,0,0,1],["AATISH","SPARTANS",8,2,0,0],["AADITH","SPARTANS",1,0,0,3],["MISHAL","SPARTANS",6,3,0,2],["SHAHUL","SPARTANS",18,6,1,1],["ARJUN","SPARTANS",21,4,1,3],["SINAN","SPARTANS",10,3,3,1],["ZENX","SPARTANS",12,4,2,2],["NIKA","SPARTANS",5,2,0,2],["YTBHOIRBLUES","SPARTANS",13,2,2,3],["NAVEEN","SPARTANS",1,1,1,0],["ZAYYAN","PROTATHLITES",9,4,0,4],["BRUNO","PROTATHLITES",4,0,3,0],["ANANDHU","PROTATHLITES",11,2,0,5],["ABHISHEK","PROTATHLITES",7,3,1,4],["THASI","PROTATHLITES",15,4,2,1],["GODWIN","PROTATHLITES",11,3,1,0],["JAFIN","PROTATHLITES",11,4,1,0],["KBD","PROTATHLITES",12,3,0,1],["JOEL","PROTATHLITES",9,4,0,2],["ADITH","PROTATHLITES",9,2,1,1],["CMD || KENIFER","CMD AZURAZ",32,8,0,0],["CMD || ASHWATHAMA","CMD AZURAZ",14,3,0,3],["CMD || SHIBIN","CMD AZURAZ",2,0,0,2],["CMD || SOUPTIK","CMD AZURAZ",3,1,1,1],["CMD || ANSHAD","CMD AZURAZ",5,0,1,2],["CMD || RINO","CMD AZURAZ",6,0,0,4],["CMD || ARUN","CMD AZURAZ",13,3,1,1],["CMD || ANIK","CMD AZURAZ",5,1,1,1],["CMD || SAMMY","CMD AZURAZ",22,2,2,4],["CMD || RAJA","CMD AZURAZ",12,3,3,2],["SREEHARI","ELITE SHOWBROS",13,3,1,3],["SHOWBOAT","ELITE SHOWBROS",10,3,1,1],["AMAL","ELITE SHOWBROS",12,3,1,1],["FORLAN","ELITE SHOWBROS",8,2,0,2],["VISHNU","ELITE SHOWBROS",7,2,1,0],["VARKEY","ELITE SHOWBROS",3,0,0,2],["ALAMBRO","ELITE SHOWBROS",10,2,1,3],["DRAGON","ELITE SHOWBROS",1,1,0,1],["BEVIN","ELITE SHOWBROS",0,0,0,1],["ABHISHEK","ELITE SHOWBROS",15,4,1,2],["ATHUL VOK","PWK X ROGUE",5,2,1,1],["ASTA","PWK X ROGUE",3,1,0,4],["JUMAN","PWK X ROGUE",6,1,0,3],["ALEN","PWK X ROGUE",12,4,0,2],["BEECEE","PWK X ROGUE",10,2,0,1],["PRANAV","PWK X ROGUE",10,3,0,2],["MAHFIN","PWK X ROGUE",3,0,2,1],["SHIJIN","PWK X ROGUE",2,0,0,2],["SHIHAS","PWK X ROGUE",8,2,2,1],["ANFAZ","PWK X ROGUE",7,2,1,2],["KAIF","BENFI FC",5,0,0,4],["ASWATH","BENFI FC",0,0,0,3],["RIYAZ","BENFI FC",3,1,0,2],["JAB","BENFI FC",3,0,0,3],["YAHYA","BENFI FC",3,0,1,2],["IRFAN","BENFI FC",3,0,0,2],["RONALDO","BENFI FC",0,0,0,0],["SAHEED","BENFI FC",10,2,0,2],["RAHMAN","BENFI FC",1,0,1,2],["SALMAN","BENFI FC",4,0,0,3],["ASWIN","PWK ASCENDED",4,1,0,3],["IBRU","PWK ASCENDED",9,1,1,1],["KENZ","PWK ASCENDED",3,1,0,0],["VYSHNAV","PWK ASCENDED",10,1,2,2],["SINAN","PWK ASCENDED",0,0,0,0],["PRANAV","PWK ASCENDED",10,3,2,1],["SRIJITH","PWK ASCENDED",8,3,1,1],["JUDE","PWK ASCENDED",10,3,0,3],["NIZAL","PWK ASCENDED",0,0,0,1],["KAUSHIK","PWK ASCENDED",9,3,1,1],["ADARSH","PWK ASCENDED",10,3,0,0],["SARIQUE","PWK ASCENDED",5,1,0,2],["ATHUL","PKC ESPORTS",2,0,1,2],["BASITH","PKC ESPORTS",1,0,2,1],["PSM SHANKS","PATRO SUPREMACY",1,0,0,1],["PSM NAPZZI","PATRO SUPREMACY",6,2,0,2],["ESP SONY","ESP WRAITH",1,0,1,0],["SABIN","ELITE SHOWBROS",5,0,1,2],["HASSAN","KFC NOOBIES",6,1,1,0],["NIMAL","KFC NOOBIES",1,0,2,0],["ESP HAROON","ESP WRAITH",0,0,0,1],["AKHIL","SUPREME-X",10,3,0,0],["VAKKACHAN","MGC ESPORTS",3,1,1,1],["AMAL TSK","DF CRUISERS",4,1,0,1],["PLATO","ZERO MERCY",5,2,1,0],["RAYEES","TM MAVERICKS",2,0,0,2],["HASHIM","CMD AZURAZ",5,1,1,2],["NXG LORDMONDO","NXG MIRACLES",1,0,0,1],["FIJAS","SPARTANS",5,1,0,1],["FADE X","CMD AZURAZ",2,1,1,0],["PSM PRIME GAMER","PATRO SUPREMACY",1,0,0,1],["PSM WHITE","PATRO SUPREMACY",0,0,0,1],["KARTHIK","ELITE SHOWBROS",3,0,0,2],["RIO","ELITE SHOWBROS",4,0,1,1],["EBRU","DOOMSDAY",2,1,0,0],["MUNAWIR","DOOMSDAY",4,2,0,0],["ALBY","ESP OLD GODS",2,0,0,2],["JOYAL","ESP OLD GODS",0,0,0,1]];
 const players = DATA.map(r => ({ name: r[0], team: r[1], goals: r[2], wins: r[3], draws: r[4], losses: r[5],
   played: r[3] + r[4] + r[5], pts: 3 * r[3] + r[4] }));
-let view = "goals", q = "", team = "";
+let view = "goals", q = "", team = "", total = 0;
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-
 const teams = Array.from(new Set(players.map(p => p.team))).sort((a, b) => a.localeCompare(b));
 $("team").insertAdjacentHTML("beforeend", teams.map(t => `<option value="${esc(t)}">${esc(t)}</option>`).join(""));
+const ini = n => { const w = n.replace(/[^A-Za-z0-9 ]/g, " ").split(/\s+/).filter(Boolean); return (w.length ? w[w.length - 1] : n).slice(0, 1).toUpperCase(); };
 
 function ranked() {
   const list = players.slice().sort(view === "goals"
@@ -104,44 +110,63 @@ function ranked() {
   return list;
 }
 
+function updateRange() {
+  const sc = $("scroller"), rh = sc.clientHeight / 10 || 70, off = $("board").offsetTop;
+  if (!total) { $("range").innerHTML = ""; return; }
+  if (sc.scrollTop < off - rh / 2) { $("range").innerHTML = `<b>Top 3</b>of ${total}`; return; }
+  const first = Math.min(total, Math.max(1, Math.round((sc.scrollTop - off) / rh) + 1)), last = Math.min(total, first + 9);
+  $("range").innerHTML = `<b>${first}–${last}</b>of ${total}`;
+}
+
+function fitTitle() {
+  const h = $("title"); h.style.fontSize = "100px";
+  const w = h.scrollWidth || 1, box = h.parentElement.clientWidth;
+  h.style.fontSize = Math.max(34, Math.min(86, 100 * box * 0.97 / w)) + "px";
+  h.classList.add("on");
+}
+
 function render() {
   const list = ranked();
   const mv = p => view === "goals" ? p.goals : p.pts;
-  const max = Math.max(1, ...list.map(mv));
+  const unitOf = v => view === "goals" ? (v === 1 ? "goal" : "goals") : (v === 1 ? "point" : "points");
   const totG = list.reduce((s, p) => s + p.goals, 0);
-  const totW = list.reduce((s, p) => s + p.wins, 0), totD = list.reduce((s, p) => s + p.draws, 0);
-  $("summary").innerHTML = `<b>${list.length}</b> players · ` + (view === "goals"
-    ? `<b>${totG}</b> ${totG === 1 ? "goal" : "goals"} scored`
-    : `<b>${totW}</b> ${totW === 1 ? "win" : "wins"} · <b>${totD}</b> ${totD === 1 ? "draw" : "draws"} recorded`);
+  $("title").innerHTML = view === "goals" ? '<span class="w">Top</span><span class="r">Scorers</span>' : '<span class="w">Best</span><span class="r">Player</span>';
+  $("lede").textContent = view === "goals" ? `${totG} goals · ${list.length} players · as of 11 Dec 2026` : `3 for a win, 1 for a draw · as of 11 Dec 2026`;
   $("foot").textContent = view === "goals"
-    ? "Ranked by goals. Players level on goals are ordered by who has more points in Best Player, then by wins, then fewer matches played, then name. This page shows results up to " + "6 Dec 2026" + "."
-    : "Best Player is ranked by points: 3 for a win, 1 for a draw, 0 for a loss. Players level on points are ordered by wins, then goals scored, then name. Every player has their own position number. This page shows results up to " + "6 Dec 2026" + ".";
-  const term = q.trim().toLowerCase();
+    ? "Ranked by goals. Players level on goals are ordered by who has more points in Best Player, then by wins, then fewer matches played, then name. Results up to 11 Dec 2026."
+    : "Ranked by points. Players level on points are ordered by wins, then goals scored, then name. Every player has their own position number. Results up to 11 Dec 2026.";
+  const term = q.trim().toLowerCase(), filtering = !!(term || team);
   const shown = list.filter(p => (!team || p.team === team) && (!term || (p.name + " " + p.team).toLowerCase().includes(term)));
-  if (!shown.length) { $("board").innerHTML = '<li class="empty">No player matches that search.</li>'; return; }
+  total = shown.length;
+  const t3 = list.slice(0, 3), order = [t3[1], t3[0], t3[2]], cls = ["p2", "p1", "p3"], no = [2, 1, 3];
+  $("podium").style.display = filtering ? "none" : "";
+  $("podium").innerHTML = order.map((p, i) => `<div class="pod ${cls[i]}"><div class="av">${esc(ini(p.name))}</div><div class="no">No. ${no[i]}</div>
+    <div class="num">${mv(p)}</div><div class="nm">${esc(p.name)}</div></div>`).join("");
+  if (!shown.length) { $("board").innerHTML = '<li class="empty">No player matches that search.</li>'; updateRange(); return; }
   $("board").innerHTML = shown.map(p => {
     const v = mv(p);
-    const sub = [p.team, view === "goals" ? p.played + " played" : p.played + " played · " + p.wins + "W " + p.draws + "D " + p.losses + "L"].map(esc).join(" · ");
-    const cls = "item" + (p.rank <= 3 && v > 0 ? " podium" : "") + (p.rank === 1 && v > 0 ? " leader" : "");
-    const tag = p.rank === 1 && v > 0 ? '<span class="tag">' + (view === "goals" ? "Golden Boot" : "Best Player") + "</span>" : "";
-    const unit = view === "goals" ? (v === 1 ? "goal" : "goals") : (v === 1 ? "point" : "points");
-    return `<li class="${cls}" style="--w:${Math.round(v / max * 100)}%"><div class="rank">${p.rank}</div>
-      <div><div class="name">${esc(p.name)}${tag}</div><div class="sub">${sub}</div>
-      </div>
-      <div class="goals"><b>${v}</b><small>${unit}</small></div></li>`;
+    const sub = view === "goals" ? `${esc(p.team)} · <em>${p.pts} pts</em> · ${p.played} GP` : `${esc(p.team)} · <em>${p.goals} ${p.goals === 1 ? "goal" : "goals"}</em> · ${p.wins}W ${p.draws}D ${p.losses}L`;
+    return `<li class="item${p.rank <= 3 && v > 0 ? " top" : ""}"><div class="card"><div class="rank${p.rank > 99 ? " w3" : ""}">${p.rank}</div><div class="av2">${esc(ini(p.name))}</div>
+      <div class="who"><div class="name">${esc(p.name)}</div><div class="sub">${sub}</div></div>
+      <div class="val"><b>${v}</b><small>${unitOf(v)}</small></div></div></li>`;
   }).join("");
+  fitTitle(); updateRange();
 }
 
+function fit() { const sc = $("scroller"); sc.style.setProperty("--rowh", (sc.clientHeight / 10) + "px"); fitTitle(); updateRange(); }
+new ResizeObserver(fit).observe($("scroller"));
+$("scroller").addEventListener("scroll", updateRange, { passive: true });
 document.querySelector(".tabs").addEventListener("click", e => {
   const t = e.target.closest(".tab");
   if (!t) return;
   view = t.dataset.view;
   document.querySelectorAll(".tab").forEach(b => b.setAttribute("aria-selected", String(b === t)));
-  render();
+  render(); $("scroller").scrollTop = 0;
 });
-$("q").addEventListener("input", e => { q = e.target.value; render(); });
-$("team").addEventListener("change", e => { team = e.target.value; render(); });
-render();
+$("q").addEventListener("input", e => { q = e.target.value; render(); $("scroller").scrollTop = 0; });
+$("team").addEventListener("change", e => { team = e.target.value; render(); $("scroller").scrollTop = 0; });
+render(); fit();
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitTitle);
 </script>
 
 </body></html>
